@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+  html.font-size-lg {
+    font-size: 17.5px;
+  }
+  html.font-size-xl {
+    font-size: 19px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6F8FC;
+    color: #172033;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  html.dark body {
+    background-color: #0B1220;
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Compositor-only playful animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.92); opacity: 0; }
+  70% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes happyBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-10px) scale(1.05); }
+  50% { transform: translateY(0) scale(0.97); }
+  75% { transform: translateY(-5px) scale(1.02); }
+}
+
+@keyframes sadWiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-3deg); }
+  40% { transform: translateX(6px) rotate(3deg); }
+  60% { transform: translateX(-4px) rotate(-2deg); }
+  80% { transform: translateX(4px) rotate(2deg); }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-4px, 1px); }
+  30% { transform: translate(4px, -2px); }
+  45% { transform: translate(-3px, 2px); }
+  60% { transform: translate(3px, -1px); }
+  75% { transform: translate(-2px, 1px); }
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-18px) translateX(6px); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translateY(220px) translateX(-18px); opacity: 0; }
+}
+
+@keyframes snowFall {
+  0% { transform: translateY(-14px) translateX(0px); opacity: 0; }
+  20% { opacity: 0.95; }
+  50% { transform: translateY(100px) translateX(10px); }
+  100% { transform: translateY(220px) translateX(-6px); opacity: 0; }
+}
+
+@keyframes windStreak {
+  0% { transform: translateX(-40px); opacity: 0; }
+  30% { opacity: 0.75; }
+  100% { transform: translateX(260px); opacity: 0; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.09); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+}
+
+@keyframes confettiDrop {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(380px) rotate(540deg); opacity: 0; }
+}
+
+@keyframes waveRise {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-12px); }
+}
+
+@keyframes tileMerge {
+  0% { transform: scale(0.8); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.animate-float-slow { animation: floatSlow 3.6s ease-in-out infinite; }
+.animate-pop-in { animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-happy-bounce { animation: happyBounce 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
+.animate-sad-wiggle { animation: sadWiggle 0.55s ease-in-out; }
+.animate-gentle-shake { animation: gentleShake 0.65s ease-in-out infinite; }
+.animate-rain-fall { animation: rainFall 1.1s linear infinite; }
+.animate-snow-fall { animation: snowFall 2.8s linear infinite; }
+.animate-wind-streak { animation: windStreak 1.8s ease-in-out infinite; }
+.animate-spin-slow { animation: spinSlow 24s linear infinite; }
+.animate-heart-beat { animation: heartBeat 1.2s ease-in-out infinite; }
+.animate-confetti-drop { animation: confettiDrop 2.4s ease-in forwards; }
+.animate-wave-rise { animation: waveRise 3s ease-in-out infinite; }
+.animate-tile-merge { animation: tileMerge 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pop-in,
+  .animate-happy-bounce,
+  .animate-sad-wiggle,
+  .animate-gentle-shake,
+  .animate-rain-fall,
+  .animate-snow-fall,
+  .animate-wind-streak,
+  .animate-spin-slow,
+  .animate-heart-beat,
+  .animate-confetti-drop,
+  .animate-wave-rise,
+  .animate-tile-merge {
+    animation: none !important;
+  }
+}
+
+/* Smooth horizontal scrollbar hiding for game tab strips */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Print / Save as PDF Progress Report support */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding-left: 0 !important;
+    padding-top: 0 !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+}
